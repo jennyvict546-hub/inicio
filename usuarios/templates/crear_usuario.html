@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Usuarios</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <img src="{% static 'img/logo.jpg' %}" alt="Logo" class="logo">
+            <h1>Crear Usuarios</h1>
+        </div>
+    </header>
+
+    <div class="separador-amarrillo"></div>
+
+    <div class="card">
+        <div class="card-container">
+
+            <h2>Crear Nuevo Usuario</h2>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <p>Nombre completo:</p>
+                    <input type="text" name="nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <p>Nombre de usuario:</p>
+                    <input type="text" name="username" required>
+                </div>
+
+                <div class="form-group">
+                    <p>Tipo de usuario:</p>
+
+                    <select name="rol">
+
+                        <option value="alumno">
+                            Alumno
+                        </option>
+
+                        <option value="padre">
+                            Padre
+                        </option>
+
+                        <option value="administrativo">
+                            Administrativo
+                        </option>
+
+                        <option value="directivo">
+                            Directivo
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <p>Email:</p>
+                    <input type="email" name="email">
+                </div>
+
+                <div class="form-group">
+                    <p>Contraseña:</p>
+                    <input type="password" name="password" required>
+                </div>
+
+                <div class="form-group">
+                    <p>Confirmar Contraseña:</p>
+                    <input type="password" name="confirmar" required>
+                </div>
+
+                <div class="submit-container">
+                    <input type="submit" value="Crear Usuario">
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+</html>
